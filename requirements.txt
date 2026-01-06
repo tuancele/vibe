@@ -8,3 +8,5 @@ pydantic
 python-dotenv
 watchdog
 pytest
+duckduckgo-search
+langchain-community

@@ -1,4 +1,5 @@
 import os
+import shutil
 
 def save_code_to_file(filepath: str, content: str):
     try:
@@ -13,9 +14,19 @@ def save_code_to_file(filepath: str, content: str):
 
 def list_files(directory: str = "workspace"):
     if not os.path.exists(directory):
-        return "Thu muc chua ton tai."
+        return []
     file_list = []
     for root, _, files in os.walk(directory):
         for file in files:
-            file_list.append(os.path.join(root, file))
+            # Chỉ lấy đường dẫn tương đối để hiển thị đẹp
+            rel_path = os.path.relpath(os.path.join(root, file), directory)
+            file_list.append(rel_path)
     return file_list
+
+def zip_workspace(directory: str = "workspace", zip_name: str = "project"):
+    """Nén toàn bộ thư mục workspace thành file zip"""
+    if not os.path.exists(directory):
+        os.makedirs(directory)
+    
+    shutil.make_archive(zip_name, 'zip', directory)
+    return f"{zip_name}.zip"
