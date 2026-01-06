@@ -5,31 +5,32 @@ from src.tools.executor import execute_code
 def run_debugger(state: Dict[str, Any]) -> Dict[str, Any]:
     print("--- 🐞 DEBUGGER AGENT TESTING ---")
     
-    # Giới hạn số lần sửa lỗi để tránh lặp vô tận (Max 3 lần)
     messages = state.get("messages", [])
     retry_count = state.get("retry_count", 0)
     
     if retry_count > 3:
-        print("   ⚠️ Đã sửa quá 3 lần, dừng lại để tránh tốn tiền.")
         return {
             "messages": ["Đã thử sửa 3 lần nhưng vẫn còn lỗi. Vui lòng kiểm tra thủ công."],
-            "retry_count": retry_count
+            "retry_count": retry_count,
+            "status": "error"
         }
 
-    # 1. Chạy thử code
-    # Giả định file chính luôn là main.py (có thể nâng cấp logic tìm file sau)
-    execution_result = execute_code("main.py")
-    print(f"   👉 Kết quả chạy thử: {execution_result[:100]}...") # In gọn log
+    # 1. Chạy thử code (Logic Executor đã tự chọn file main.py hoặc server.js)
+    execution_result = execute_code() 
+    print(f"   👉 Kết quả chạy thử: {execution_result[:100]}...")
 
-    # 2. Kiểm tra kết quả
-    if "CHẠY THÀNH CÔNG" in execution_result:
+    # 2. Kiểm tra kết quả (FIX LOGIC Ở ĐÂY)
+    # Chấp nhận cả "CHẠY THÀNH CÔNG" và "SERVER ĐANG CHẠY" là Success
+    is_success = "CHẠY THÀNH CÔNG" in execution_result or "SERVER ĐANG CHẠY" in execution_result
+
+    if is_success:
         return {
             "messages": [f"Test Passed:\n{execution_result}"],
             "retry_count": retry_count,
-            "status": "success"
+            "status": "success" # Trạng thái này sẽ báo cho Graph dừng lại
         }
     else:
-        # 3. Nếu lỗi, tạo thông báo để Developer sửa
+        # 3. Nếu lỗi thật
         error_msg = f"""
         [DEBUGGER REPORT]
         Code bạn vừa viết gặp lỗi khi chạy thử:

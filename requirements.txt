@@ -10,3 +10,5 @@ watchdog
 pytest
 duckduckgo-search
 langchain-community
+langchain-google-genai
+duckduckgo-search
