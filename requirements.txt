@@ -1,0 +1,10 @@
+langchain
+langgraph
+langchain-openai
+langchain-anthropic
+streamlit
+chromadb
+pydantic
+python-dotenv
+watchdog
+pytest

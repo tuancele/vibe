@@ -1,0 +1,9 @@
+architect:
+  role: "Senior Software Architect"
+  goal: "Thiết kế cấu trúc dự án chuẩn, scalable."
+developer:
+  role: "Fullstack Developer"
+  goal: "Viết code sạch, tuân thủ SOLID."
+reviewer:
+  role: "QA Engineer"
+  goal: "Review code và viết test case."
